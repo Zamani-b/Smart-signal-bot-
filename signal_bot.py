@@ -17,7 +17,7 @@ minutes from the same 1m candles. Results are kept per strategy in
 expiry_stats.json and shown in /status.
 
 FCB breakout and pole continuation signals use longer timers (FCB_EXPIRY_MIN,
-POLE_EXPIRY_MIN, default 2 minutes); RSI reversal stays at 1 minute. The engine
+POLE_EXPIRY_MIN, default 1 minutes); RSI reversal stays at 1 minute. The engine
 is still settled at 1 minute exactly as before, so its internal logic is
 unchanged; the WIN/LOSS message and stats use the longer close. While a longer
 trade is open, no new signal is sent except a pole continuation on that same
@@ -71,8 +71,8 @@ ACTIVE_COUNT = DEFAULT_COUNT
 WAT = timezone(timedelta(hours=1))
 EXPIRIES = (1, 2, 3, 5)      # minutes checked in the background expiry test
 STATS_FILE = os.environ.get("EXPIRY_STATS_FILE", "expiry_stats.json")
-FCB_EXPIRY_MIN = int(os.environ.get("FCB_EXPIRY_MIN", "2"))     # timer for FCB breakout signals
-POLE_EXPIRY_MIN = int(os.environ.get("POLE_EXPIRY_MIN", "2"))   # timer for pole continuation signals
+FCB_EXPIRY_MIN = int(os.environ.get("FCB_EXPIRY_MIN", "1"))     # timer for FCB breakout signals
+POLE_EXPIRY_MIN = int(os.environ.get("POLE_EXPIRY_MIN", "1"))   # timer for pole continuation signals
 EXPIRY_BY_KIND = {"FCB": FCB_EXPIRY_MIN, "pole": POLE_EXPIRY_MIN}   # anything else: 1 minute
 
 # ---- auto-execution settings ----
